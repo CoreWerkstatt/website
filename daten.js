@@ -101,7 +101,13 @@ window.STANDORTE = [
 
 window.KATEGORIEN = [
   { id: "lagree",   name: "Lagree",      kurz: "Langsam. Intensiv. Effektiv.", kurz_en: "Slow. Intense. Effective.", neu: true },
-  { id: "reformer", name: "Reformer",    kurz: "Pilates am Gerät",             kurz_en: "Pilates on the machine" },
+  { id: "reformer", name: "Reformer",    kurz: "Pilates am Gerät",             kurz_en: "Pilates on the machine",
+    // Kachel neben den Kursen auf /kurse. Neues Format: einfach in beide Listen eintragen. Kachel ausblenden: angebote löschen.
+    angebote: {
+      titel: "Unsere Reformer Angebote", titel_en: "Our Reformer classes", standort: ["denning"],
+      liste: ["All Levels", "Jumpboard", "Legs & Core", "Zirkeltraining"], liste_en: ["All Levels", "Jumpboard", "Legs & Core", "Circuit Training"],
+      schluss: "… uvm.", schluss_en: "… and many more."
+    } },
   { id: "tower",    name: "Tower",       kurz: "Pilates am Tower",             kurz_en: "Pilates on the Tower" },
   { id: "barre",    name: "Barre",       kurz: "Ballett trifft Workout",       kurz_en: "Ballet meets workout" },
   { id: "mat",      name: "Pilates Mat", kurz: "Klassisch auf der Matte",      kurz_en: "Classic on the mat" },

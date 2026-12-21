@@ -40,6 +40,18 @@
       "</div></article>";
   }
 
+  // Zusatz-Kachel je Kategorie: Liste der Formate (KATEGORIEN → angebote in daten.js)
+  function angeboteKarte(c) {
+    const a = c.angebote;
+    if (!a) return "";
+    const orte = a.standort || [];
+    return '<article class="cw-kurs cw-angebote" data-kat="' + esc(c.id) + '" data-ort="' + esc(orte.join(" ")) + '"><div class="cw-kurs-body">' +
+      '<p class="cw-kurs-kat">' + esc(t(c, "name")) + (orte.length ? ' · <span class="cw-ort">📍 ' + esc(orte.map(ortKurz).join(" & ")) + "</span>" : "") + "</p>" +
+      "<h3>" + esc(t(a, "titel")) + "</h3><ul>" + t(a, "liste").map(x => "<li>" + esc(x) + "</li>").join("") + "</ul>" +
+      (a.schluss ? '<p class="cw-angebote-schluss">' + esc(t(a, "schluss")) + "</p>" : "") +
+      '<a class="cw-btn cw-btn-sm" href="' + esc(planLink(a)) + '" target="_blank" rel="noopener">' + UI.termine + "</a></div></article>";
+  }
+
   function ortFilter(el, scope) {
     if (ST.length < 2) return "";
     return '<div class="cw-filter cw-ortfilter"><button class="on" data-o="">' + UI.alleOrte + "</button>" + ST.map(o => '<button data-o="' + o.id + '">📍 ' + esc(ortKurz(o.id)) + "</button>").join("") + "</div>";
@@ -85,7 +97,7 @@
     el.innerHTML = ortFilter(el) + K.map(c => {
       const list = KURSE.filter(k => k.kategorie === c.id);
       if (!list.length) return "";
-      return '<section class="cw-gruppe" id="kat-' + c.id + '"><header><h2>' + esc(t(c, "name")) + (c.neu ? " " + neu : "") + "</h2><p>" + esc(t(c, "kurz")) + '</p></header><div class="cw-grid">' + list.map(karte).join("") + "</div></section>";
+      return '<section class="cw-gruppe" id="kat-' + c.id + '"><header><h2>' + esc(t(c, "name")) + (c.neu ? " " + neu : "") + "</h2><p>" + esc(t(c, "kurz")) + '</p></header><div class="cw-grid">' + list.map(karte).join("") + angeboteKarte(c) + "</div></section>";
     }).join("");
     bindOrt(el);
   }

@@ -80,6 +80,7 @@ Claude kann diese Schritte nur selbst klicken, wenn es Zugriff auf Selinas Brows
 ## 5. Typische Aufgaben (für Claude)
 
 - Kurs ändern/neu/pausieren → `daten.js` (Skill `kurse-pflegen`). Termine/Preise nie hier, immer Eversports.
+- Kachel „Unsere Reformer Angebote“ auf `/kurse` → `daten.js`, `KATEGORIEN` → Reformer → `angebote` (Listen `liste` und `liste_en`). Geht auch bei anderen Kategorien.
 - New-Opening-Leiste → `daten.js` `STUDIO.news` (`aktiv: false` blendet aus).
 - Team/Jobs/Events → `daten.js` (`TEAM`, `JOBS`, `EVENTS`).
 - „Über uns“ (`/about`) zeigt oben drei Kacheln Team · Jobs · Studios. Ein Klick öffnet die jeweilige Unterseite als Vollbild-Popup im selben Code-Block (`<section class="cw-pop" id="team">` in seiten.js, Logik `popups()` in cw.js). Direktlinks gehen weiter: `/about#team`, `/about#jobs`, `/about#studios`, `/about#mieten`.

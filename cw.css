@@ -234,3 +234,9 @@ html.cw-layer-offen, html.cw-layer-offen body{overflow:hidden!important}
 .cw-root .cw-layer-inhalt .sec:first-child{padding-top:40px}
 .cw-root .cw-layer-ig{text-align:center;padding:24px 0 48px;margin:0;font-size:.9rem}
 .cw-root .kurse-hero:has(+.cw-kacheln-sec){padding-bottom:32px}
+
+/* Kachel „Unsere Reformer Angebote“ (KATEGORIEN → angebote) */
+.cw-root .cw-angebote ul{list-style:none;margin:.4em 0 0;padding:0}
+.cw-root .cw-angebote li{margin:0;padding:.75em 0;border-bottom:1px solid var(--c-line);font-size:1.1rem}
+.cw-root .cw-angebote-schluss{margin:.9em 0 1.4em;opacity:.8}
+.cw-root .cw-angebote .cw-btn{margin-top:auto}
