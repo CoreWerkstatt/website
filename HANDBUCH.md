@@ -24,11 +24,13 @@ In Squarespace unter **Website → Benutzerdefinierter Code → Code einfügen �
 
 **Änderung → live:** Claude ändert die Datei, pusht direkt auf `main`, GitHub Pages ist nach 1–2 Minuten aktuell. Squarespace lädt die Dateien mit einem Zeitstempel, der sich alle 5 Minuten ändert: spätestens nach ca. 5–7 Minuten sehen alle Besucher die Änderung (Selina: Seite mit Cmd+Shift+R neu laden).
 
-## 2. Stand am 21.12.2026
+## 2. Stand am 21.12.2026: live
 
-- Die 13 neuen Seiten sind auf der echten Squarespace-Site angelegt, aber **unverlinkt** (Ordner „Nicht verlinkt“, Titel „NEU …“, Adressen `/neu-start`, `/neu-kurse`, `/neu-stundenplan`, `/neu-standorte`, `/neu-mama-baby`, `/neu-ausbildung`, `/neu-events`, `/neu-about`, `/neu-team`, `/neu-jobs`, `/neu-faqs`, `/neu-preise`, `/neu-kontakt`). Auf Desktop und Handy geprüft.
+- **Die neue Website ist live** (umgeschaltet am 21.12.2026 um 18:35). Besucher von corewerkstatt.com sehen die neuen Seiten.
+- **Hauptmenü:** Kurse · Stundenplan · Standorte · Mama & Baby · Ausbildung · Events · Über uns · Kontakt.
+- Die neuen Seiten haben die echten Adressen (ohne „neu-“, z. B. `/kurse`, `/stundenplan-und-buchung`, `/standorte`, `/mama-baby`, `/ausbildung`, `/retreats-and-events`, `/about`, `/contact`). Die neue Startseite ist als Startseite eingerichtet.
+- **Alte Seiten** liegen unverlinkt mit Endung „-alt“ (z. B. `/kurse-alt`, `/about-alt`, „Home alt“). Nicht löschen, sie sind die Rückfallebene (Abschnitt 4, Rollback).
 - Der Lader im Footer-Code ist aktiv. Header-Code enthält nur den alten kleinen `<style>`-Block (unverändert lassen).
-- **Noch nicht umgeschaltet:** Besucher sehen weiter die alten Seiten und das alte Menü. → Abschnitt 4.
 
 ## 3. Sicherungen
 
@@ -37,6 +39,8 @@ In Squarespace unter **Website → Benutzerdefinierter Code → Code einfügen �
 3. Beim Umschalten bleiben alle alten Seiten erhalten (Endung `-alt`, unverlinkt). Nichts löschen.
 
 ## 4. Umschalten auf die neue Website (einmalig, ca. 30–45 Min.)
+
+> **Erledigt am 21.12.2026, 18:35.** Dieser Abschnitt ist nur noch Referenz: Er zeigt, welche Seite wohin umbenannt wurde, und wird für einen **Rollback** gebraucht (siehe unten). Nicht erneut ausführen.
 
 Ruhige Zeit wählen (abends). Squarespace: **Website → Seiten**. Seiten-Einstellungen = Zahnrad neben dem Seitennamen → „URL-Slug“.
 
