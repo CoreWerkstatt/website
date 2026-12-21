@@ -187,8 +187,8 @@ window.KURSE = [
     bild: "bilder/kurs-reforme-pila-baby.jpg", bildAlt: "Rückbildung am Reformer",
     kurz: "Rückbildung am Reformer – mit oder ohne Baby.",
     kurz_en: "Postnatal training on the Reformer – with or without baby.",
-    beschreibung: "Der Reformer Rückbildungskurs bietet sanfte, kontrollierte Bewegungen zur Unterstützung deiner Rückbildung. Dieser Kurs ist ideal für Mamas, die nach der Geburt ein ausgewogenes und effektives Training suchen, um ihren Körper sanft und sicher zurück in Form zu bringen. Dieser Kurs ist mit und ohne Baby.",
-    beschreibung_en: "The postnatal Reformer class offers gentle, controlled movements to support your recovery after birth. It's ideal for mums looking for balanced, effective training to get their body back in shape gently and safely. You can join with or without your baby.",
+    beschreibung: "Der Reformer Rückbildungskurs ist fordernd, aber für jede machbar – gezieltes Training zur Unterstützung deiner Rückbildung. Dieser Kurs ist ideal für Mamas, die nach der Geburt ein effektives Training suchen, um ihren Körper sicher und stark zurück in Form zu bringen. Dieser Kurs ist mit und ohne Baby.",
+    beschreibung_en: "The postnatal Reformer class is challenging but doable for every mum – targeted training to support your recovery after birth. It's ideal for mums looking for effective training to get their body back in shape safely and strong. You can join with or without your baby.",
     level: "Nach der Geburt", level_en: "Postnatal", dauer: 60, intensitaet: 2,
     hinweis: "Rutschsocken sind verpflichtend. Im Studio kannst du welche kaufen, solltest du keine haben.", hinweis_en: "Grip socks are required. You can buy them at the studio if you don't have any.",
     fuer: ["mama"], aktiv: true
