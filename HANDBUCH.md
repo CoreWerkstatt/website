@@ -82,6 +82,7 @@ Claude kann diese Schritte nur selbst klicken, wenn es Zugriff auf Selinas Brows
 - Kurs ändern/neu/pausieren → `daten.js` (Skill `kurse-pflegen`). Termine/Preise nie hier, immer Eversports.
 - New-Opening-Leiste → `daten.js` `STUDIO.news` (`aktiv: false` blendet aus).
 - Team/Jobs/Events → `daten.js` (`TEAM`, `JOBS`, `EVENTS`).
+- „Über uns“ (`/about`) zeigt oben drei Kacheln Team · Jobs · Studios. Ein Klick öffnet die jeweilige Unterseite als Vollbild-Popup im selben Code-Block (`<section class="cw-pop" id="team">` in seiten.js, Logik `popups()` in cw.js). Direktlinks gehen weiter: `/about#team`, `/about#jobs`, `/about#studios`, `/about#mieten`.
 - Texte auf Seiten (Überschriften, FAQ, Kontakt) → `seiten.js`, Eintrag der Seite. HTML-Struktur und Klassen beibehalten.
 - Neue Seite: in `seiten.js` neuen Schlüssel anlegen + in cw.js `SLUG` ergänzen; Selina legt in Squarespace eine Seite mit dem gleichen Code-Block an (Seite duplizieren und Slug ändern geht am schnellsten).
 - Nach jeder Änderung: `node -e "global.window={};require('./daten.js');require('./seiten.js')"` o. ä. prüfen, committen, direkt auf `main` pushen, Selina kurz sagen, was sich ändert und dass es in ca. 5 Min. sichtbar ist.

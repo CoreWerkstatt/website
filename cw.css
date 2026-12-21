@@ -213,3 +213,24 @@ font-family:var(--f-text);color:var(--c-text);line-height:1.6;box-sizing:border-
 .cw-root .cw-kurs{box-shadow:0 1px 2px rgba(0,0,0,.04);border:1px solid var(--c-line)}
 .cw-root .kurse-hero h1, .cw-root .big{font-size:clamp(2.8rem,6vw,4.8rem)}
 .cw-root .stundenplan{background:var(--c-mist)}
+/* Über uns: Kacheln (Team, Jobs, Studios) und Popup-Seite */
+.cw-root .cw-kacheln-sec{padding-top:8px}
+.cw-root .cw-kacheln{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.cw-root .cw-kachel{position:relative;display:block;aspect-ratio:4/5;border-radius:var(--r-card,18px);overflow:hidden;text-decoration:none;color:#fff;background:var(--ph-bg)}
+.cw-root .cw-kachel img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.cw-root .cw-kachel:hover img{transform:scale(1.04)}
+.cw-root .cw-kachel::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,41,37,0) 40%,rgba(42,41,37,.72))}
+.cw-root .cw-kachel-text{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:24px;display:flex;flex-direction:column;gap:4px}
+.cw-root .cw-kachel-titel{font-family:var(--f-head);font-size:clamp(1.8rem,3vw,2.4rem);line-height:1.05}
+.cw-root .cw-kachel-kurz{font-size:.95rem;opacity:.92}
+.cw-root .cw-kachel-mehr{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;margin-top:6px}
+@media(max-width:800px){.cw-root .cw-kacheln{grid-template-columns:1fr;gap:16px}.cw-root .cw-kachel{aspect-ratio:16/10}}
+.cw-root .cw-pop[hidden]{display:none}
+.cw-root.cw-layer{position:fixed;inset:0;z-index:2147483000;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.cw-root.cw-layer[hidden]{display:none}
+html.cw-layer-offen, html.cw-layer-offen body{overflow:hidden!important}
+.cw-root .cw-layer-bar{position:sticky;top:0;z-index:2;background:var(--c-bg);border-bottom:1px solid var(--c-line);padding:12px 4vw}
+.cw-root .cw-layer-zu{font:inherit;font-weight:600;font-size:.95rem;background:none;border:0;padding:8px 4px;color:var(--c-text);cursor:pointer}
+.cw-root .cw-layer-inhalt .sec:first-child{padding-top:40px}
+.cw-root .cw-layer-ig{text-align:center;padding:24px 0 48px;margin:0;font-size:.9rem}
+.cw-root .kurse-hero:has(+.cw-kacheln-sec){padding-bottom:32px}

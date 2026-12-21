@@ -149,6 +149,51 @@
     else document.body.prepend(bar);
   }
 
+
+  // Kacheln mit „Popup-Seite“ (z. B. Über uns: Team, Jobs, Studios): <section class="cw-pop" id="team" hidden> wird
+  // über einen Link auf #team als eigene Vollbild-Seite geöffnet. Zurück-Button, Esc und Browser-Zurück schließen sie.
+  function popups() {
+    const pops = [...document.querySelectorAll(".cw-pop")];
+    if (!pops.length) return;
+    const layer = document.createElement("div");
+    layer.className = "cw-root cw-layer"; layer.hidden = true;
+    layer.setAttribute("role", "dialog"); layer.setAttribute("aria-modal", "true");
+    layer.innerHTML = '<div class="cw-layer-bar"><button type="button" class="cw-layer-zu">← ' + (EN ? "Back" : "Zurück") + '</button></div><div class="cw-layer-inhalt"></div>' +
+      '<p class="cw-layer-ig"><a href="' + esc(S.instagram) + '" target="_blank" rel="noopener">Instagram @corewerkstatt</a></p>';
+    const inhalt = layer.querySelector(".cw-layer-inhalt");
+    pops.forEach(p => inhalt.appendChild(p));
+    document.body.appendChild(layer);
+    let perKlick = false;
+    const zeigen = () => {
+      const id = decodeURIComponent(location.hash.slice(1));
+      let ziel = null;
+      try { ziel = id ? layer.querySelector("#" + CSS.escape(id)) : null; } catch (e) {}
+      const pop = ziel && ziel.closest(".cw-pop");
+      pops.forEach(p => p.hidden = p !== pop);
+      layer.hidden = !pop;
+      document.documentElement.classList.toggle("cw-layer-offen", !!pop);
+      if (!pop) { perKlick = false; return; }
+      layer.scrollTop = 0;
+      if (ziel !== pop) setTimeout(() => { layer.scrollTop = ziel.offsetTop - 70; }, 60);
+      layer.querySelector(".cw-layer-zu").focus({ preventScroll: true });
+    };
+    const zu = () => {
+      if (perKlick) history.back();
+      else { history.replaceState(null, "", location.pathname + location.search); zeigen(); }
+    };
+    layer.querySelector(".cw-layer-zu").addEventListener("click", zu);
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && !layer.hidden) zu(); });
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      const id = a.getAttribute("href").slice(1);
+      if (!id || !layer.querySelector("#" + CSS.escape(id))) return;
+      a.addEventListener("click", e => { e.preventDefault(); perKlick = true; history.pushState(null, "", "#" + id); zeigen(); });
+    });
+    window.addEventListener("popstate", zeigen);
+    window.addEventListener("hashchange", zeigen);
+    zeigen();
+    return true;
+  }
+
   function fill() {
     // Ganze Seiten aus seiten.js: <div class="cw-root" data-cw-seite="kurse"></div>
     // Seitenadresse gewinnt: /neu-kurse, /kurse, /en/kurse … → passende Seite. So reicht auf jeder
@@ -232,7 +277,8 @@
     const tg = document.querySelector(".cw-navtoggle");
     if (tg) { tg.addEventListener("click", () => document.body.classList.toggle("nav-open")); document.querySelectorAll(".nav a").forEach(a => a.addEventListener("click", () => document.body.classList.remove("nav-open"))); }
     document.querySelectorAll("[data-jahr]").forEach(e => e.textContent = new Date().getFullYear());
-    if (location.hash) { const target = document.querySelector(location.hash); if (target) setTimeout(() => target.scrollIntoView(), 50); }
+    const mitPopups = popups();
+    if (location.hash && !(mitPopups && document.querySelector(".cw-layer:not([hidden])"))) { let target = null; try { target = document.querySelector(location.hash); } catch (e) {} if (target) setTimeout(() => target.scrollIntoView(), 50); }
   }
   document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", fill) : fill();
 })();
