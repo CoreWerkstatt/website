@@ -28,9 +28,9 @@ window.STUDIO = {
   // Neuigkeiten-Leiste oben auf jeder Seite (aktiv: false blendet sie aus)
   news: {
     aktiv: true,
-    label: "New Opening",
-    text: "Unser zweites Studio ist da: Lagree in Bogenhausen, Ismaninger Straße 68.",
-    text_en: "Our second studio is open: Lagree in Bogenhausen, Ismaninger Straße 68.",
+    label: "New Opening · Mid Jan 2027",
+    text: "Unser zweites Studio eröffnet Mitte Januar 2027: Lagree in Bogenhausen, Ismaninger Straße 68.",
+    text_en: "Our second studio opens mid January 2027: Lagree in Bogenhausen, Ismaninger Straße 68.",
     link: "standorte.html#standort-bogenhausen",
     linkText: "Studio entdecken",
     linkText_en: "Discover the studio"
@@ -87,10 +87,10 @@ window.STANDORTE = [
     bildAlt: "Lagree Miniformer Pro", bildContain: true,
     name: "CoreWerkstatt Bogenhausen",
     neu: true,
-    badge: "New Opening",
+    badge: "New Opening · Mid Jan 2027",
     demnaechst: ["mama"],   // Kategorien, die hier bald starten → Tag „… · coming soon“
-    kurz: "Unser neues Studio: Lagree am Miniformer Pro, dazu Barre und Pilates Mat. Mama & Baby: coming soon.",
-    kurz_en: "Our new studio: Lagree on the Miniformer Pro, plus Barre and Pilates Mat. Mum & Baby: coming soon.",
+    kurz: "Unser neues Studio ab Mitte Januar 2027: Lagree am Miniformer Pro, dazu Barre und Pilates Mat. Mama & Baby: coming soon.",
+    kurz_en: "Our new studio from mid January 2027: Lagree on the Miniformer Pro, plus Barre and Pilates Mat. Mum & Baby: coming soon.",
     adresse: "Ismaninger Straße 68, 81675 München",           // TODO: PLZ prüfen
     anfahrt: "Direkt an der Tramhaltestelle Holbeinstraße.",
     anfahrt_en: "Right at the Holbeinstraße tram stop.",
