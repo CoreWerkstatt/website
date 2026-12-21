@@ -149,8 +149,19 @@
 
   function fill() {
     // Ganze Seiten aus seiten.js: <div class="cw-root" data-cw-seite="kurse"></div>
+    // Seitenadresse gewinnt: /neu-kurse, /kurse, /en/kurse … → passende Seite. So reicht auf jeder
+    // Squarespace-Seite derselbe Code-Block; data-cw-seite gilt nur, wenn die Adresse unbekannt ist.
+    const SLUG = {"":"start","start":"start","home":"start","kurse":"kurse","stundenplan":"stundenplan",
+      "stundenplan-und-buchung":"stundenplan","standorte":"standorte","mama-baby":"mama-baby","ausbildung":"ausbildung",
+      "events":"events","retreats-and-events":"events","about":"about","ueber-uns":"about","team":"team","jobs":"jobs",
+      "faq":"faq","faqs":"faq","preise":"preise","kontakt":"kontakt","contact":"kontakt"};
+    const pfad = location.pathname.replace(/^\/+|\/+$/g, "").toLowerCase();
+    const en = /^en\//.test(pfad);
+    const slug = pfad.replace(/^en\//, "").replace(/^neu-/, "");
+    const ausAdresse = (/^(https?|file):$/.test(location.protocol) && !/\.html?$/.test(pfad) && slug in SLUG)
+      ? ((en && window.CW_SEITEN && CW_SEITEN["en-" + SLUG[slug]]) ? "en-" + SLUG[slug] : SLUG[slug]) : null;
     document.querySelectorAll("[data-cw-seite]").forEach(el => {
-      const html = (window.CW_SEITEN || {})[el.dataset.cwSeite];
+      const html = (window.CW_SEITEN || {})[ausAdresse || el.dataset.cwSeite];
       if (html) el.innerHTML = html; else el.innerHTML = "<p style=\"padding:24px\">Seite „" + esc(el.dataset.cwSeite) + "“ nicht gefunden (seiten.js).</p>";
     });
     news();

@@ -14,6 +14,13 @@ font-family:var(--f-text);color:var(--c-text);line-height:1.6;box-sizing:border-
 .cw-root{background:var(--c-bg)}
 .cw-root .sec:first-child{padding-top:24px}
 .cw-root .cw-contain img{object-fit:contain!important;background:#fff}
+/* Squarespace-Abschnitt mit cw-root: volle Breite, egal wie breit der Code-Block im Editor gezogen ist */
+.page-section:has(.cw-root){padding:0!important;min-height:0!important}
+.page-section:has(.cw-root) .content-wrapper{padding:0!important;max-width:none!important;width:100%!important}
+.page-section:has(.cw-root) .content{width:100%!important}
+.page-section:has(.cw-root) .fluid-engine{display:block!important}
+.page-section:has(.cw-root) .fe-block:has(.cw-root){width:100%!important;grid-area:auto!important}
+.sqs-block-code:has(.cw-root),.sqs-block-code:has(.cw-root) .sqs-block-content{padding:0!important}
 /* Grundgerüst */
 .cw-root img{max-width:100%;display:block}
 .cw-root a{color:inherit}
