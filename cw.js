@@ -141,8 +141,10 @@
     bar.innerHTML = '<span class="cw-news-label">' + esc(n.label) + "</span><span>" + esc(t(n, "text")) + "</span>" +
       (link ? '<a href="' + esc(link) + '">' + esc(t(n, "linkText")) + " →</a>" : "");
     const head = document.querySelector(".site-head");
-    const sqsMain = document.querySelector("main#page, #page, main");   // Squarespace: oben im Inhalt
+    const seite = document.querySelector("[data-cw-seite]");          // Squarespace: direkt über dem Seiteninhalt (unter dem Header)
+    const sqsMain = document.querySelector("main#page, #page, main");
     if (head) head.insertAdjacentElement("afterend", bar);
+    else if (seite) seite.insertAdjacentElement("beforebegin", bar);
     else if (sqsMain) sqsMain.prepend(bar);
     else document.body.prepend(bar);
   }

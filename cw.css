@@ -15,7 +15,8 @@ font-family:var(--f-text);color:var(--c-text);line-height:1.6;box-sizing:border-
 .cw-root .sec:first-child{padding-top:24px}
 .cw-root .cw-contain img{object-fit:contain!important;background:#fff}
 /* Squarespace-Abschnitt mit cw-root: volle Breite, egal wie breit der Code-Block im Editor gezogen ist */
-.page-section:has(.cw-root){padding:0!important;min-height:0!important}
+.page-section:has(.cw-root){padding-left:0!important;padding-right:0!important;padding-bottom:0!important;min-height:0!important}
+.page-section:has(.cw-root):not(:first-child){padding-top:0!important}
 .page-section:has(.cw-root) .content-wrapper{padding:0!important;max-width:none!important;width:100%!important}
 .page-section:has(.cw-root) .content{width:100%!important}
 .page-section:has(.cw-root) .fluid-engine{display:block!important}
