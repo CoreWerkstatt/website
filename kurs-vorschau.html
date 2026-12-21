@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Kurs-Vorschau (intern)</title>
+<style>body{font:15px/1.5 system-ui;margin:32px;color:#222;background:#faf9f6}h1{font-size:22px}table{border-collapse:collapse;width:100%;background:#fff}td,th{border:1px solid #ddd;padding:6px 8px;text-align:left;vertical-align:top}th{background:#eee}.err{background:#fde2e2;color:#900;padding:10px 14px;margin:6px 0;border-radius:6px}.ok{background:#e3f4e1;color:#185a12;padding:10px 14px;border-radius:6px}.aus{opacity:.45}</style></head>
+<body><h1>Kurs-Vorschau – Kontrolle von daten.js</h1><div id="status"></div><div id="out"></div>
+<script>window.onerror=function(m,s,l){document.getElementById('status').innerHTML='<div class="err"><b>daten.js hat einen Fehler</b> (Zeile '+l+'): '+m+'<br>Meist fehlt ein Komma, ein Anführungszeichen oder eine Klammer.</div>'}</script>
+<script src="daten.js"></script>
+<script>
+(function(){
+  if(!window.KURSE)return;
+  var e=[],kat=(KATEGORIEN||[]).map(function(k){return k.id}),ort=(STANDORTE||[]).map(function(o){return o.id}),ids={};
+  KURSE.forEach(function(k,i){
+    var n='Kurs '+(i+1)+' ('+(k.name||'ohne Namen')+')';
+    if(!k.id)e.push(n+': id fehlt');else if(ids[k.id])e.push(n+': id "'+k.id+'" doppelt');ids[k.id]=1;
+    if(kat.indexOf(k.kategorie)<0)e.push(n+': unbekannte kategorie "'+k.kategorie+'"');
+    (k.standort||[]).forEach(function(s){if(ort.indexOf(s)<0)e.push(n+': unbekannter standort "'+s+'"')});
+    if(!k.standort||!k.standort.length)e.push(n+': kein standort');
+    if(typeof k.dauer!=='number')e.push(n+': dauer muss eine Zahl sein');
+    if([1,2,3].indexOf(k.intensitaet)<0)e.push(n+': intensitaet muss 1, 2 oder 3 sein');
+    if(!k.kurz_en||!k.beschreibung_en)e.push(n+': englischer Text fehlt (kurz_en / beschreibung_en)');
+  });
+  (EVENTS||[]).forEach(function(v){if(!/^\d{4}-\d{2}-\d{2}$/.test(v.datum))e.push('Event "'+v.titel+'": datum muss JJJJ-MM-TT sein')});
+  document.getElementById('status').innerHTML=e.length?e.map(function(x){return '<div class="err">'+x+'</div>'}).join(''):'<div class="ok">Alles in Ordnung: '+KURSE.length+' Kurse, '+STANDORTE.length+' Standorte, '+EVENTS.length+' Events.</div>';
+  document.getElementById('out').innerHTML='<h2>Kurse</h2><table><tr><th>Name</th><th>Kategorie</th><th>Standort</th><th>Dauer</th><th>Level</th><th>Kurztext DE / EN</th><th>aktiv</th></tr>'+KURSE.map(function(k){return '<tr class="'+(k.aktiv===false?'aus':'')+'"><td><b>'+k.name+'</b>'+(k.neu?' ✦neu':'')+'</td><td>'+k.kategorie+'</td><td>'+(k.standort||[]).join(', ')+'</td><td>'+k.dauer+' min</td><td>'+k.level+'</td><td>'+k.kurz+'<br><i>'+(k.kurz_en||'–')+'</i></td><td>'+(k.aktiv===false?'nein':'ja')+'</td></tr>'}).join('')+'</table>';
+})();
+</script></body></html>

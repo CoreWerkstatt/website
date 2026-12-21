@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CoreWerkstatt – Squarespace-Bausteine (Vorschau)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="cw.css">
+<style>
+ body{margin:0;background:#FBF9F6;font-family:Figtree,system-ui,sans-serif;color:#2A2925}
+ .sqs-hinweis{background:#2A2925;color:#fff;padding:14px 24px;font-size:14px;position:sticky;top:0;z-index:10}
+ .sqs-hinweis a{color:#E1CCBE}
+ .fake-head{display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;border-bottom:1px solid rgba(0,0,0,.08);background:#fff}
+ .fake-head b{font-family:Fraunces,serif;font-weight:400;font-size:1.4rem}
+ .sektion{padding:clamp(40px,7vw,96px) 5vw;max-width:1240px;margin:0 auto}
+ .label{display:inline-block;font:600 11px/1 Figtree,sans-serif;letter-spacing:.08em;text-transform:uppercase;background:#E1CCBE;color:#2A2925;padding:6px 10px;border-radius:6px;margin-bottom:14px}
+ .nativ{border:2px dashed #b8b4a6;border-radius:18px;padding:28px;color:#5E5B4D;background:#fff}
+</style></head>
+<body>
+<div class="sqs-hinweis">Vorschau der Squarespace-Bausteine (Vorschlag 5 „Kursfinder“). Jede Fläche mit rosa Etikett ist ein Code-Block aus <code>squarespace/bloecke/</code>. Gestrichelte Flächen baut Selina nativ in Squarespace. Anleitung: <a href="ANLEITUNG.md">ANLEITUNG.md</a></div>
+<header class="fake-head"><b>Die CoreWerkstatt</b><span style="font-size:14px;opacity:.7">(Squarespace-Header: Menü, Instagram-Icon, „Jetzt buchen“)</span></header>
+<main id="page">
+<section class="sektion"><span class="label">Startseite · Block 01 Begrüßung</span>
+<div class="cw-root">
+  <div class="cw-hero-text">
+    <span class="eyebrow">Pilates · Reformer · Barre · Lagree in München</span>
+    <h1>Finde dein <em>Feelgood</em> Movement.</h1>
+    <p class="lead">Zwei kleine Studios, maximal sechs Personen pro Kurs. Finde deinen Kurs und buche direkt deinen Platz.</p>
+    <p class="mt"><a class="cw-btn" href="/stundenplan-und-buchung">Zum Stundenplan</a> <a class="cw-btn ghost" href="/kurse">Alle Kurse</a></p>
+  </div>
+</div></section>
+<section class="sektion" style="padding-top:0"><span class="label">Block 02 Schnellzugriff</span>
+<div class="cw-root">
+  <div class="quick">
+    <a href="/stundenplan-und-buchung"><span class="ic">🗓</span><strong>Stundenplan</strong><span>Freie Plätze sehen &amp; buchen</span></a>
+    <a href="/standorte"><span class="ic">📍</span><strong>Standorte</strong><span>Denning &amp; Bogenhausen</span></a>
+    <a href="/kurse#kat-mama"><span class="ic">🤍</span><strong>Mama &amp; Baby</strong><span>Rückbildung mit &amp; ohne Baby</span></a>
+    <a data-href="links.gutscheine" href="#" target="_blank" rel="noopener"><span class="ic">🎁</span><strong>Gutscheine</strong><span>Feelgood verschenken</span></a>
+  </div>
+</div>
+</section>
+<section class="sektion" style="padding-top:0"><span class="label">Block 03 Lagree-Teaser</span>
+<div class="cw-root">
+  <div class="lagree5">
+    <div>
+      <span class="eyebrow" style="color:#E1CCBE">✦ New Opening · Bogenhausen</span>
+      <h2 class="h2">Lagree: das Workout, das langsam wirkt und schnell zeigt.</h2>
+      <p>Langsame, kontrollierte Bewegungen am Miniformer Pro, ohne Pause und ohne Sprünge. Kraft, Ausdauer und Core in 60 Minuten.</p>
+      <p class="mt"><a class="cw-btn" href="/kurse#kat-lagree">Lagree-Kurse ansehen</a></p>
+    </div>
+    <img src="bilder/lagree-miniformer-pro.jpg" alt="Lagree Miniformer Pro" style="width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;border-radius:18px;display:block">
+  </div>
+</div>
+</section>
+<section class="sektion" style="padding-top:0"><span class="label">Block 04 Kursliste mit Filter</span>
+<div class="cw-root">
+  <h2 class="h2">Alle Kurse auf einen Blick</h2>
+  <div data-kurse data-filter></div>
+</div>
+</section>
+<section class="sektion" style="background:#ECEAE3;max-width:none"><div style="max-width:1240px;margin:0 auto"><span class="label">Block 05 Standorte</span>
+<h2 style="font-family:Fraunces,serif;font-weight:400;font-size:clamp(2.2rem,4.5vw,3.4rem);margin:.2em 0">Wo möchtest du trainieren?</h2>
+<div class="cw-root">
+  <div class="cw-standorte" data-standorte></div>
+</div>
+</div></section>
+<section class="sektion"><span class="label">Block 09 Deine erste Stunde</span>
+<div class="cw-root">
+  <div class="split" style="align-items:start">
+    <div><h2 class="h2">Deine erste Stunde</h2><p>Die wichtigsten Antworten, bevor du kommst.</p><a class="cw-btn ghost" href="/faqs">Alle Fragen</a></div>
+    <div class="faq">
+      <details open><summary>Welcher Kurs ist für Einsteiger:innen?</summary><p>Reformer All Levels und Barre Fusion sind ideal für den Start. Eine Probestunde pro Person ist möglich.</p></details>
+      <details><summary>Was muss ich mitbringen?</summary><p>Bequeme Sportkleidung und für Reformer &amp; Lagree Rutschsocken. Die kannst du auch im Studio kaufen. Duschen gibt es nicht.</p></details>
+      <details><summary>Wie buche und bezahle ich?</summary><p>Ausschließlich online über Eversports: Im Stundenplan buchst du deinen Platz und kaufst Karten oder Abos.</p></details>
+      <details><summary>Bis wann kann ich stornieren?</summary><p>Kostenlos bis 24 Stunden vor Kursbeginn. Danach wird die Stunde berechnet.</p></details>
+      <details><summary>Darf mein Baby mit?</summary><p>Babys bis ca. 7 Monate sind in vielen Kursen willkommen. Bitte schreib uns vorher kurz. Nicht möglich in HIIT Barre und Barre Burn.</p></details>
+    </div>
+  </div>
+</div>
+</section>
+<section class="sektion" style="padding-top:0"><div class="nativ"><b>Nativ in Squarespace:</b> Events &amp; Retreats als „Zusammenfassung“-Block aus der bestehenden Seite /retreats-and-events (pflegt Selina wie bisher).</div></section>
+<section class="sektion" style="border-top:1px solid rgba(0,0,0,.08)"><span class="label">Seite /kurse · Block 07 Kurse nach Kategorie</span>
+<div class="cw-root" id="kurse">
+  <div data-gruppen></div>
+</div>
+</section>
+<section class="sektion" style="padding-top:0"><span class="label">Seite /stundenplan-und-buchung · Block 08</span>
+<div class="cw-root" id="stundenplan">
+  <div class="split" style="align-items:start">
+    <div>
+      <span class="eyebrow">Stundenplan &amp; Buchung</span>
+      <h2 class="h2">Finde deinen Termin</h2>
+      <p>Stundenplan, Buchung und Karten laufen über Eversports. Dort siehst du alle freien Plätze in Echtzeit und bezahlst bequem online.</p>
+      <p><a class="cw-btn" data-href="links.stundenplan" href="#" target="_blank" rel="noopener">Stundenplan bei Eversports öffnen</a></p>
+      <p><a class="cw-btn ghost" data-href="links.buchen" href="#" target="_blank" rel="noopener">Karten &amp; Abos kaufen</a></p>
+    </div>
+    <div><h3>Gut zu wissen</h3><ul class="gzw" data-gzw style="grid-template-columns:1fr"></ul></div>
+  </div>
+  <iframe class="eversports-frame mt" data-eversports title="Stundenplan der CoreWerkstatt (Eversports)" loading="lazy"></iframe>
+</div>
+</section>
+</main>
+<footer class="fake-head" style="border-top:1px solid rgba(0,0,0,.08)"><span>(Squarespace-Footer)</span><span><div class="cw-root" style="text-align:center">
+  <a data-ig href="https://www.instagram.com/corewerkstatt/" target="_blank" rel="noopener">Instagram @corewerkstatt</a>
+</div>
+</span></footer>
+<script src="daten.js"></script>
+<script src="cw.js"></script>
+</body></html>
