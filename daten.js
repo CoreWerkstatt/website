@@ -244,7 +244,8 @@ window.TEAM = [
   { name: "Ines", bild: "bilder/team/ines.jpg", kurse: "Reformer, Pilates Mat" },
   { name: "Naimi", bild: "bilder/team/naimi.jpg", kurse: "Barre Fusion, Pilates Mat" },
   { name: "Katja", bild: "bilder/team/katja.jpg", kurse: "Reformer" },
-  { name: "Marie", bild: "bilder/team/marie.jpg", kurse: "Lagree" }
+  { name: "Marie", bild: "bilder/team/marie.jpg", kurse: "Lagree" },
+  { name: "Tabea", bild: "bilder/team/tabea.jpg", kurse: "Pilates Mat" }
 ];
 
 // ---------------- JOBS (Seite „Über uns“, Abschnitt #jobs) ----------------
