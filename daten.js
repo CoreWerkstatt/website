@@ -252,11 +252,11 @@ window.TEAM = [
 // aktiv: false blendet eine Stelle aus. Bewerbung immer per Mail an STUDIO.email.
 window.JOBS = {
   intro: "Du bist motiviert, höflich, hilfsbereit und freundlich? Verfügst über die entsprechenden Zertifizierungen? Dann freue ich mich über deine Bewerbung per Mail.",
-  offen: ["Studiomanagement", "Barre", "Pilates Mat", "Reformer/ Tower", "Lagree"],
+  offen: ["Barre", "Pilates Mat", "Reformer/ Tower", "Lagree"],
   offenArt: "Minijob/ Midijob/ Werkstudent",
   stellen: [
     {
-      titel: "Studiomanager (m/w/d) gesucht, München", aktiv: true,
+      titel: "Studiomanager (m/w/d) gesucht, München", aktiv: false,
       art: "Auf Minijob- oder Werkstudentenbasis | Flexible Arbeitszeiten",
       text: ["Du bist ein Organisationstalent, liebst den Kontakt mit Menschen und hast Lust, deine kreativen Ideen einzubringen? Du möchtest Verantwortung übernehmen und gemeinsam mit uns unsere beiden Studios weiterentwickeln? Dann suchen wir genau dich!",
              "Für die Organisation und das Management unserer beiden Studios suchen wir eine motivierte, zuverlässige und kreative Persönlichkeit, die uns mit Herz, Eigeninitiative und einem Blick fürs Detail im Studioalltag unterstützt."],
