@@ -266,3 +266,37 @@ html.cw-layer-offen, html.cw-layer-offen body{overflow:hidden!important}
 .cw-root .cw-ausb-kopf{grid-template-columns:1fr}.cw-root .cw-ausb-kopf>img{aspect-ratio:4/3}}
 @media(max-width:420px){.cw-root .cw-fakten>div{padding:14px}}
 .cw-root .cw-kacheln-5 .cw-kachel::after{background:linear-gradient(180deg,rgba(42,41,37,0) 30%,rgba(42,41,37,.82) 85%)}
+
+/* Startseite: Kopf mit Foto, Lagree-Bereich, Studio-2-Band */
+.cw-root .start-hero{padding:clamp(28px,4vw,56px) 0 clamp(16px,3vw,40px)}
+.cw-root .start-hero-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:center}
+.cw-root .start-hero .eyebrow{color:var(--c-olive)}
+.cw-root .start-hero h1{font-size:clamp(2.8rem,6vw,5rem);margin-bottom:.4em}
+.cw-root .start-hero h1 em{font-style:italic;color:var(--c-olive)}
+.cw-root .start-btns{display:flex;flex-wrap:wrap;gap:12px;margin:1.8rem 0 0}
+.cw-root .start-hero-bild{position:relative}
+.cw-root .start-hero-bild img{width:100%;aspect-ratio:1/1.08;object-fit:cover;object-position:50% 62%;border-radius:28px}
+.cw-root .start-hero-karte{position:absolute;left:20px;bottom:20px;background:var(--c-bg);border-radius:16px;padding:14px 20px;text-decoration:none;display:flex;flex-direction:column;line-height:1.4}
+.cw-root .start-hero-karte span{font-size:.9rem}
+.cw-root .lagree-neu{background:#2A2925;color:#fff;border-radius:28px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.cw-root .lagree-neu-text{padding:clamp(32px,5vw,64px)}
+.cw-root .lagree-neu .eyebrow{color:#E1CCBE}
+.cw-root .lagree-neu-text p{max-width:56ch}
+.cw-root .lagree-neu .cw-btn{background:#E1CCBE;color:#2A2925;border-color:#E1CCBE}
+.cw-root .lagree-neu-bild{background:#E1CCBE;display:flex;align-items:center;padding:12px}
+.cw-root .lagree-neu-bild img{width:100%;mix-blend-mode:multiply}
+.cw-root .lagree-neu-fakten{grid-column:1/-1;list-style:none;margin:0;padding:clamp(24px,3vw,36px) clamp(32px,5vw,64px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;border-top:1px solid rgba(255,255,255,.16)}
+.cw-root .lagree-neu-fakten li{margin:0;display:flex;flex-direction:column;gap:6px}
+.cw-root .lagree-neu-fakten strong{font-family:var(--f-head);font-weight:400;font-size:clamp(2.2rem,4vw,3.2rem);line-height:1;color:#E1CCBE}
+.cw-root .lagree-neu-fakten span{font-size:.95rem;line-height:1.35}
+.cw-root .studio2-band{margin-top:20px;background:#E1CCBE;border-radius:28px;padding:clamp(28px,4vw,48px) clamp(32px,5vw,64px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px 48px;scroll-margin-top:110px}
+.cw-root .studio2-band>div{flex:1 1 380px}
+.cw-root .studio2-band h2{font-size:clamp(1.9rem,3.4vw,2.7rem);margin-bottom:.35em}
+.cw-root .studio2-band p{margin-bottom:0;max-width:52ch}
+.cw-root .studio2-band .start-btns{margin:0}
+.cw-root .studio2-band .cw-btn{background:#2A2925;border-color:#2A2925;color:#fff}
+.cw-root .studio2-band .cw-btn.ghost{background:transparent;color:#2A2925}
+@media(max-width:800px){.cw-root .start-hero-grid,.cw-root .lagree-neu{grid-template-columns:1fr}
+.cw-root .lagree-neu-bild{order:-1}.cw-root .lagree-neu-fakten{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cw-root .lagree-neu-text,.cw-root .lagree-neu-fakten,.cw-root .studio2-band{padding-left:24px;padding-right:24px}
+.cw-root .studio2-band>div{flex-basis:100%}}

@@ -28,9 +28,9 @@ window.STUDIO = {
   // Neuigkeiten-Leiste oben auf jeder Seite (aktiv: false blendet sie aus)
   news: {
     aktiv: true,
-    label: "New Opening · Mid Jan 2027",
-    text: "Unser zweites Studio eröffnet Mitte Januar 2027: Lagree in Bogenhausen, Ismaninger Straße 68.",
-    text_en: "Our second studio opens mid January 2027: Lagree in Bogenhausen, Ismaninger Straße 68.",
+    label: "Soft Opening · Mid Jan 2027",
+    text: "Studio 2 in Bogenhausen startet Mitte Januar 2027 mit Lagree. Stundenplan coming soon.",
+    text_en: "Studio 2 in Bogenhausen starts mid January 2027 with Lagree. Schedule coming soon.",
     link: "standorte.html#standort-bogenhausen",
     linkText: "Studio entdecken",
     linkText_en: "Discover the studio"
@@ -87,10 +87,10 @@ window.STANDORTE = [
     bildAlt: "Lagree Miniformer Pro", bildContain: true,
     name: "CoreWerkstatt Bogenhausen",
     neu: true,
-    badge: "New Opening · Mid Jan 2027",
+    badge: "Soft Opening · Mid Jan 2027",
     demnaechst: ["mama"],   // Kategorien, die hier bald starten → Tag „… · coming soon“
-    kurz: "Unser neues Studio ab Mitte Januar 2027: Lagree am Miniformer Pro, dazu Barre und Pilates Mat. Mama & Baby: coming soon.",
-    kurz_en: "Our new studio from mid January 2027: Lagree on the Miniformer Pro, plus Barre and Pilates Mat. Mum & Baby: coming soon.",
+    kurz: "Soft Opening Mitte Januar 2027: Lagree am Miniformer Pro, dazu Barre und Pilates Mat. Stundenplan und Mama & Baby: coming soon.",
+    kurz_en: "Soft opening mid January 2027: Lagree on the Miniformer Pro, plus Barre and Pilates Mat. Schedule and Mum & Baby: coming soon.",
     adresse: "Ismaninger Straße 68, 81675 München",           // TODO: PLZ prüfen
     anfahrt: "Direkt an der Tramhaltestelle Holbeinstraße.",
     anfahrt_en: "Right at the Holbeinstraße tram stop.",
@@ -121,8 +121,8 @@ window.KURSE = [
     bild: "bilder/lagree-miniformer-pro.jpg", bildAlt: "Lagree Miniformer Pro", bildContain: true,   // Produktfoto Lagree Fitness (lagreeshop.com)
     kurz: "Langsam, kontrolliert, ohne Pause: das Ganzkörper-Workout am Miniformer Pro.",
     kurz_en: "Slow, controlled, no breaks: the full-body workout on the Miniformer Pro.",
-    beschreibung: "Lagree ist ein hochintensives, aber gelenkschonendes Ganzkörpertraining am Miniformer Pro. Du bewegst dich bewusst langsam und kontrolliert, ohne Pause von Übung zu Übung und ganz ohne Sprünge. So stehen deine Muskeln die ganze Zeit unter Spannung und kommen schnell an ihre Grenze. In 60 Minuten trainierst du Kraft, Ausdauer, Core und Balance zugleich und spürst schon nach wenigen Stunden den Unterschied.",
-    beschreibung_en: "Lagree is a high-intensity yet joint-friendly full-body workout on the Miniformer Pro. You move slowly and with control, with no rest between exercises and no jumping. Your muscles stay under tension the whole time and reach their limit fast. In 60 minutes you train strength, endurance, core and balance at once and feel the difference after just a few classes.",
+    beschreibung: "Lagree ist das intensive Ganzkörpertraining aus den USA, und wir sind offizielles Lagree Studio. An unseren 6 Miniformer Pro bewegst du dich bewusst langsam und kontrolliert, ohne Pause von Übung zu Übung und ganz ohne Sprünge. So bleiben deine Muskeln die ganze Zeit unter Spannung und kommen schnell an ihre Grenze. In 60 Minuten trainierst du Kraft, Ausdauer, Core und Balance zugleich. Sweat and burn!",
+    beschreibung_en: "Lagree is the intense full-body workout from the USA, and we are an official Lagree studio. On our 6 Miniformer Pro machines you move slowly and with control, with no rest between exercises and no jumping. Your muscles stay under tension the whole time and reach their limit fast. In 60 minutes you train strength, endurance, core and balance at once. Sweat and burn!",
     level: "Alle Level", level_en: "All levels", dauer: 60, intensitaet: 3,
     hinweis: "Rutschsocken sind verpflichtend. Im Studio kannst du welche kaufen, solltest du keine haben.", hinweis_en: "Grip socks are required. You can buy them at the studio if you don't have any.",
     fuer: ["kraft", "intensiv"], aktiv: true

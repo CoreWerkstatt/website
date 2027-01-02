@@ -81,6 +81,8 @@ Claude kann diese Schritte nur selbst klicken, wenn es Zugriff auf Selinas Brows
 
 - Kurs ändern/neu/pausieren → `daten.js` (Skill `kurse-pflegen`). Termine/Preise nie hier, immer Eversports.
 - Kachel „Unsere Reformer Angebote“ auf `/kurse` → `daten.js`, `KATEGORIEN` → Reformer → `angebote` (Listen `liste` und `liste_en`). Geht auch bei anderen Kategorien.
+- Startseite (`seiten.js`, Eintrag `start`): Kopf mit Foto (`start-hero`), Lagree-Bereich (`lagree-neu`), Studio-2-Band (`studio2-band`, Soft Opening + Newsletter). Sobald der Stundenplan für Studio 2 online ist: „coming soon“ im Band, in `STUDIO.news` und bei `STANDORTE` → bogenhausen ersetzen.
+- Link zum Newsletter: `<a data-newsletter href="#footer-sections">` springt zum Newsletter-Feld im Squarespace-Footer.
 - New-Opening-Leiste → `daten.js` `STUDIO.news` (`aktiv: false` blendet aus).
 - Team/Jobs/Events → `daten.js` (`TEAM`, `JOBS`, `EVENTS`).
 - „Über uns“ (`/about`) zeigt oben drei Kacheln Team · Jobs · Studios. Ein Klick öffnet die jeweilige Unterseite als Vollbild-Popup im selben Code-Block (`<section class="cw-pop" id="team">` in seiten.js, Logik `popups()` in cw.js). Direktlinks gehen weiter: `/about#team`, `/about#jobs`, `/about#studios`, `/about#mieten`.

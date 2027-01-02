@@ -250,6 +250,14 @@
           "<h4>Werde Teil unseres Teams!</h4>" + (s.schluss || []).map(p => "<p>" + esc(p) + "</p>").join("") + "<p>" + mail + "</p></details>").join("");
     });
     document.querySelectorAll("a[data-mail]").forEach(e => { e.href = "mailto:" + S.email; if (!e.textContent.trim()) e.textContent = S.email; });
+    // Newsletter-Link: springt zum Squarespace-Newsletter-Feld im Footer und setzt den Cursor hinein
+    document.querySelectorAll("a[data-newsletter]").forEach(e => e.addEventListener("click", ev => {
+      const feld = document.querySelector('#footer-sections input[type="email"], .newsletter-form input[type="email"]');
+      if (!feld) return;
+      ev.preventDefault();
+      feld.scrollIntoView({ block: "center" });
+      feld.focus({ preventScroll: true });
+    }));
     document.querySelectorAll("a[data-ig]").forEach(e => e.href = S.instagram);
     document.querySelectorAll("[data-gzw]").forEach(e => e.innerHTML = t(S, "gutZuWissen").map(x => "<li>" + esc(x) + "</li>").join(""));
     // Eversports einbetten: <iframe data-eversports> = Stundenplan, data-eversports="preise" / "gutscheine" = andere Widgets.
